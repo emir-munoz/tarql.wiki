@@ -12,7 +12,7 @@ Standard SPARQL RDF datasets consist a default graph and zero or more named grap
 
 All the named items are named with a IRI. The same name (IRI) cannot designate both a named table and a named graph.
 
-A table here is a header (ordered set of SPARQL variables) followed by a list of SPARQL bindings (mappings from variables to RDF terms). The variables used in each binding must be a subset of the header variables. This is the same data structure as produced by the VALUES construct of SPARQL 1.1.
+A table here is a header (ordered set of SPARQL variables) followed by a list of SPARQL bindings (mappings from variables to RDF terms). The variables used in each binding must be a subset of the header variables. This is the same data structure as produced by the `VALUES` construct of SPARQL 1.1.
 
 ## Specifying the dataset
 
@@ -34,6 +34,8 @@ Some clauses that can occur in a SPARQL query have an effect on subsequent queri
 * `PREFIX` is cumulative, that is, prefixes declared in a previous query are recognized in subsequent queries. Prefixes can be re-defined in each query.
 * `FROM NAMED` is cumulative, that is, additions to the dataset made in previous queries are recognized in subsequent ones. A `FROM NAMED` clause with an IRI that occurred previously is an error.
 * `FROM` is *not* carried through to subsequent queries. The default graph or default dataset needs to be declared for each query.
+
+**Issue:** Handling of `FROM` requires thought. If `FROM` is specified via command line (like in ARQ's `--data`), it presumably should apply to all queries in a mapping. But if a `FROM` is present on every query, the intention is very likely to override/replace the one from the previous query. Ideally we'd specify it once on top of the query and that's it. This also interacts interestingly with the re-use of previous query results via the default graph.
 
 If a query has no graph-producing `FROM` clause, then the query's default graph contains the union of any previous `CONSTRUCT` query in the mapping. This allows re-using of previous results in subsequent queries.
 
