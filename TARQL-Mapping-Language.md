@@ -148,3 +148,21 @@ Nevertheless, it's easy to imagine a SPARQL extension that adds elegant native l
 * Semantics for multiple queries in a single file. This is obviously useful in the case of multiple `CONSTRUCT` queries, but defining useful semantics for combinations of any kind of query is imaginable.
 * Inserting streams of bindings into a query at arbitrary points, in the same way as `VALUES` does in SPARQL 1.1 but where the values might come from an external file or service.
 * Extending RDF datasets to also cover tables, and inserting these tables into the query as streams of bindings (as we do with the `{}` and `GRAPH <x> {}` notations).
+
+Below are some syntax doodles—not to be taken too seriously:
+
+````
+
+FROM JSON <x.json> AS :x; VOCABULARY=<http://example.com/myjsonvocab#>
+
+FROM <x.json> AS :x OPTIONS {
+  tarql:reader tarql:JSON;
+  tarql:vocabulary <http://example.com/myjsonvocab#>;
+}
+
+FROM JSON <x.json> { VOCAB <http://example.com/myjsonvocab#> } INTO :x
+
+FROM CSV <x.csv> { HEADERS (?foo ?bar ?baz) ESCAPE "\\" } INTO :table1
+
+FROM <jdbc:mysql:///iswc> D2RQ USER "root" MAPPING <mappings/d2rq-iswc.ttl> INTO :iswc
+````
