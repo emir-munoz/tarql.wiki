@@ -52,7 +52,9 @@ Unfortunately, expressing this kind of thing is rather difficult in SPARQL. It *
 
 ## A solution
 
-Here's a proposed solution. This relies on splitting the mapping execution into two phases, with some intermediate processing in between. In classic Excel2RDF, there is only one query execution: It applies a CONSTRUCT query to the spreadsheet's RDF representation, and returns an RDF graph. In this new model, there is an optional preprocessing step. The mapping author provides an "enrichment query". This is again a SPARQL CONSTRUCT query that is applied to the spreadsheet RDF representation. The result of the enrichment query however is *added to the spreadsheet RDF representation* as additional triples. Then, the main mapping query is executed against this enriched RDF graph.
+Here's a proposed solution. This relies on splitting the mapping execution into two phases, with some intermediate processing in between. In classic Excel2RDF, there is only one query execution: It applies a CONSTRUCT query to the spreadsheet's RDF representation, and returns an RDF graph. In this new model, there is an optional preprocessing step. The mapping author may provide an "enrichment query". This is again a SPARQL CONSTRUCT query that is applied to the spreadsheet RDF representation. The result of the enrichment query however is *added to the spreadsheet RDF representation* as additional triples. Then, the main mapping query is executed against this enriched RDF graph.
+
+On the command line, the enrichment query could be provided with an `--enrich query.sparql` option.
 
 ## Enrichment queries and cell types
 
