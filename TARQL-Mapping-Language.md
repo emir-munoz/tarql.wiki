@@ -127,6 +127,10 @@ The `rdf:rest*/rdf:first` property path expression MUST produce elements in orde
 
 **Issue:** The SPARQL spec has this expression [as an example](http://www.w3.org/TR/sparql11-query/#propertypath-examples) for property paths, but notes that this expression doesn't guarantee the order of results. Why is this so?
 
+## Pseudo variables
+
+The `?ROWNUM` pseudo variable holds the number of the current row. Counting starts at 1 and skips empty rows. Note that rows skipped via `FILTER` are still counted.
+
 ## Open issues
 
 * Saving results into named tables and named graphs instead of only allowing a single (“default”) result?
