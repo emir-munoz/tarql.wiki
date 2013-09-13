@@ -2,7 +2,7 @@ This page collects interesting examples of Tarql use, from the wild.
 
 # Jindrich's example
 
-This is a WHERE clause provided by Jindrich Mynarz from his work on Open Data.
+This is a WHERE clause provided by Jindrich Mynarz from [his work on Open Data](https://github.com/opendatacz/USASpending2RDF/blob/master/mapping.sparql).
 
 ```
 WHERE {
