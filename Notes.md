@@ -1,5 +1,3 @@
-# Notes:
-
 ## Other existing tools:
 
 - https://github.com/Data2Semantics/TabLinker
